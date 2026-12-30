@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Examination Registration</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #eef2f7;
+}
+
+.container {
+  max-width: 460px;
+  margin: 25px auto;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px #0002;
+}
+
+.header {
+  background: #183d70;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.header h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.header p {
+  margin: 7px;
+}
+
+.notice {
+  background: #fff3cd;
+  padding: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: #705500;
+}
+
+.content {
+  padding: 24px;
+}
+
+h3 {
+  color: #183d70;
+}
+
+label {
+  display: block;
+  margin: 17px 0 7px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd3df;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #1769aa;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  background: #1769aa;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+/* SUCCESS PAGE */
+
+#success {
+  display: none;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.tick {
+  height: 95px;
+  width: 95px;
+  margin: auto auto 25px;
+  border-radius: 50%;
+  background: #16b96b;
+  color: white;
+  font-size: 60px;
+  display: grid;
+  place-items: center;
+  animation: appear .5s ease;
+}
+
+@keyframes appear {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.success-title {
+  color: #16a05d;
+}
+
+.ref {
+  padding: 15px;
+  background: #eaf8f0;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.footer {
+  text-align: center;
+  padding: 15px;
+  color: #777;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h2>STUDENT EXAMINATION</h2>
+    <p>Registration Portal</p>
+    <p>Academic Session 2026–27</p>
+  </div>
+
+  <div class="notice">
+    Independent Educational Demonstration
+  </div>
+
+  <!-- REGISTRATION FORM -->
+
+  <div class="content" id="formSection">
+
+    <h3>Student Registration</h3>
+
+    <form id="registrationForm">
+
+      <label>Student Full Name</label>
+      <input
+        type="text"
+        placeholder="Enter full name"
+        required
+      >
+
+      <label>School Name</label>
+      <input
+        type="text"
+        placeholder="Enter school name"
+        required
+      >
+
+      <label>School UID Number</label>
+      <input
+        type="text"
+        placeholder="Enter demo UID"
+        required
+      >
+
+      <label>Teacher Verification Code</label>
+      <input
+        type="text"
+        placeholder="Optional"
+      >
+
+      <label>Select Examination Class</label>
+
+      <select id="examClass" required>
+        <option value="">Select Class</option>
+        <option value="10th">Class 10th</option>
+        <option value="12th">Class 12th</option>
+      </select>
+
+      <label>Examination Year</label>
+
+      <select id="examYear" required>
+        <option value="">Select Year</option>
+        <option value="2027">2027</option>
+        <option value="2028">2028</option>
+      </select>
+
+      <button type="submit">
+        Submit Registration
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- SUCCESS SCREEN -->
+
+  <div id="success">
+
+    <div class="tick">✓</div>
+
+    <h2 class="success-title">
+      Registration Successful!
+    </h2>
+
+    <p>
+      Your demonstration registration is complete.
+    </p>
+
+    <div class="ref">
+
+      <strong>DEMO REFERENCE</strong>
+
+      <p id="reference"></p>
+
+      <p id="selectedClass"></p>
+
+      <small>
+        Not a valid examination registration number.
+      </small>
+
+    </div>
+
+    <button onclick="location.reload()">
+      New Registration
+    </button>
+
+  </div>
+
+  <div class="footer">
+    Independent Educational Demonstration
+  </div>
+
+</div>
+
+<script>
+
+const form = document.getElementById("registrationForm");
+
+form.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const selectedClass =
+    document.getElementById("examClass").value;
+
+  const selectedYear =
+    document.getElementById("examYear").value;
+
+  const reference =
+    "DEMO-" +
+    Math.random().toString(36)
+    .substring(2, 10).toUpperCase();
+
+  document.getElementById("reference").textContent =
+    reference;
+
+  document.getElementById("selectedClass").textContent =
+    "Class: " + selectedClass +
+    " | Year: " + selectedYear;
+
+  document.getElementById("formSection").style.display =
+    "none";
+
+  document.getElementById("success").style.display =
+    "block";
+
+});
+
+</script>
+
+</body>
+</html>
